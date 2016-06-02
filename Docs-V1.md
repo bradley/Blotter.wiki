@@ -6,4 +6,14 @@ When applying effects to text on the web, designers have traditionally been cons
 Browsers limit the number of live WebGl contexts in the document. Because Blotter effects are backed by GLSL shaders, normally this would mean the developer would face a limit on the number of DOM elements that Blotter effects could be applied to. To solve this, Blotter uses an atlas to map elements that share the same effects so that they may be rendered together in a single WebGl context. The resulting image data of this back buffer is then output to individual 2D contexts for each element.
 
 ### Animation Loop
-Blotter's rendering runs on an internal animation loop. Rather than executing on a time based interval, the animation loop uses requestAnimationFrame to match the brower's display refresh rate and pause when the user navigates to other browser tabs; improving performance and preserving the battery life on the user's device.
+Blotter's rendering runs on an internal animation loop. Rather than executing on a time based interval, the animation loop uses `requestAnimationFrame` to match the brower's display refresh rate and pause when the user navigates to other browser tabs; improving performance and preserving the battery life on the user's device.
+
+# Getting Started
+
+Before you can use Three.js, you need somewhere to display it. Save the following HTML to a file on your computer, along with a copy of three.js in the js/ directory, and open it in your browser.
+
+In order to start any of these demos you'll want to download two.js and add it to your <html> document. Once downloaded add this tag to the <head> of your document: <script src="./path-to-two/two.js"></script>. When you visit the page, you should be able to open up the console and type Two. If this returns a function then you're ready to begin!
+
+
+
+To get started with Blotter, you'll want to download `blotter.js` and include it in the `head` of your `html` document. 
