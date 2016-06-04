@@ -14,12 +14,8 @@ Blotter emits events to provide visibility into its lifecycle. Similarly, elemen
 ### What Blotter Isn't
 Any texts you pass to Blotter can be individually configured using familiar style properties. You can use custom font faces through the `@font-face` spec. However, Blotter ultimately renders the texts passed to it into 2d canvas elements. This means rendered text won't be selectable. Blotter is great for elements like titles, headings, and texts used for graphic purposes. It's not recommended that Blotter be used for bodies of text or think pieces.
 
-# Getting Started
-
-Before you can use Three.js, you need somewhere to display it. Save the following HTML to a file on your computer, along with a copy of three.js in the js/ directory, and open it in your browser.
-
-In order to start any of these demos you'll want to download two.js and add it to your <html> document. Once downloaded add this tag to the <head> of your document: <script src="./path-to-two/two.js"></script>. When you visit the page, you should be able to open up the console and type Two. If this returns a function then you're ready to begin!
-
-
+# Lorem Ipsum Started
 
 To get started with Blotter, you'll need to download `blotter.js` and include it in the `head` of your `html` document. 
+
+
