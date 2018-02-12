@@ -6,5 +6,5 @@ Blotter Materials describe how your texts will be rendered and provide the inter
 Every Blotter material relies on its `mainImage` property for rendering its effect through a Fragment shader or, to put it more accurately, what is called a "Pixel Shader".
 
 > What are pixel shaders?<br/>
-> If you render a full screen quad, meaning that each of four points is placed in one of the four corners of the viewport, then the fragment shader for that quad is called pixel shader, because you could say that now each fragment corresponds to exactly one pixel of the screen. So a pixel shader is a fragment shader for a fullscreen quad.
+> If you render a full screen quad, meaning that each of four points is placed in one of the four corners of the viewport, then the fragment shader for that quad is called pixel shader, because you could say that now each fragment corresponds to exactly one pixel of the screen. So a pixel shader is a fragment shader for a fullscreen quad.<br/>
 > \- [https://stackoverflow.com/a/19452805](https://stackoverflow.com/a/19452805)
