@@ -8,3 +8,28 @@ Every Blotter material relies on its `mainImage` property for rendering its effe
 > What are pixel shaders?<br/>
 > If you render a full screen quad, meaning that each of four points is placed in one of the four corners of the viewport, then the fragment shader for that quad is called pixel shader, because you could say that now each fragment corresponds to exactly one pixel of the screen. So a pixel shader is a fragment shader for a fullscreen quad.<br/>
 > \- [https://stackoverflow.com/a/19452805](https://stackoverflow.com/a/19452805)
+
+When you create a new Blotter Material, you supply it with a Pixel Shader, in the form of a string, that must define a `mainImage` function. This function generates rendered texts by computing a color for each pixel, and is called once per pixel. It will receive a `fragCoord` and must set the value of the `mainImage` `out` argument.
+
+The prototype is as follows. If you've used [Shadertoy](https://www.shadertoy.com/) this should feel familiar.
+
+```
+void mainImage(out vec4 mainImage, in vec2 fragCoord);
+```
+
+Given this
+
+```
+var mainImageSource = [
+  "void mainImage(out vec4 mainImage, in vec2 fragCoord) {",
+  "    vec2 uv = fragCoord.xy / uResolution.xy;",
+  "    mainImage = vec4(uColor, textTexture(uv).a);",
+  "}"
+].join("\n");
+
+var material = new Blotter.ShaderMaterial(mainImageSource, {
+  uniforms : {
+    uColor : { type : "3f", value : [1.0, 0.0, 0.0] }
+  }
+});
+```
