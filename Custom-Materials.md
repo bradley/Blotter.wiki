@@ -35,7 +35,29 @@ var mainImageSource = [
 Those familiar with `GLSL` may notice the call to `textTexture` here. Normally in Fragment shaders one will call `texture2D(sampler2D sampler, vec2 coord)` in order to retrieve texel information at a given texture coordinate. However, in Blotter texts that share a material are mapped into an atlas to be rendered together. In order to make Blotter's `GLSL` API function in a predictable way, the complexity around this logic is abstracted away from the developer. For example, for any given text, `fragCoord`'s `x` or `y` values will range from `0` to the full width or height *of the given text*, rather than of the full atlas texture. This is also true for `uResolution`. As such, you should think of your `mainImage` functions as simply rendering any individual text, and sample that text using Blotter's `GLSL` `textTexture(vec2 coord)` function, which will retrieve the proper texture information for you.
 
 
-### Putting it All Together 
+### Defining a Material
+
+Once you have a `mainImage` definition, you can create a custom Blotter material by instantiating a new `Blotter.ShaderMaterial` object.
+
+The following will create a new instance of `Blotter.ShaderMaterial` where `mainImageSource` is the string representation of your Pixel Shader, and the `uniforms` object is empty.
+
+```
+var mainImageSource = [
+  "void mainImage(out vec4 mainImage, in vec2 fragCoord) {",
+  "    vec2 uv = fragCoord.xy / uResolution.xy;",
+  "    vec3 red = vec3(1.0, 0.0, 0.0); // (R, G, B)",
+  "    mainImage = vec4(red, textTexture(uv).a);",
+  "}"
+].join("\n");
+
+var material = new Blotter.ShaderMaterial(mainImageSource, { uniforms : {} }); 
+```
+
+### Using Uniforms
+
+In the example `mainImage` we have been using so far, we have hardcoded the function so that texts rendered through it are output in the color red. However, if we wanted to make this Material more flexible we could utilize "uniforms" in order to render the texts in any color the user chooses. 
+
+*Note: For those unfamiliar with uniforms in `GLSL`, it may be helpful to reference the [The Basics](https://blotter.js.org/#/basics) and the [Documentation](https://blotter.js.org/#/documentation) sections of Blotter's documentation site, or go over [this section](https://thebookofshaders.com/03/) in the Book of Shaders.*
 
 ```
 var mainImageSource = [
@@ -47,7 +69,15 @@ var mainImageSource = [
 
 var material = new Blotter.ShaderMaterial(mainImageSource, {
   uniforms : {
-    uColor : { type : "3f", value : [1.0, 0.0, 0.0] }
+    uColor : { type : "3f", value : [1.0, 0.0, 0.0] } // (R, G, B)
   }
 });
 ```
+
+Now, if we wanted to update all texts rendered through the material to render in the color green, we'd simply need to update the value of the `uColor` uniform on our Material's instance.
+
+```
+material.uniforms.uColor.value = [0.0, 1.0, 0.0];
+```
+
+*More coming soon.*
